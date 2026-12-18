@@ -1,53 +1,46 @@
+# Twitter Sentiment Analysis
 
+Analyzes tweet sentiment for a chosen topic and charts positive and negative results.
 
-# Twitter-Sentiment-Analysis
+**Status:** Research code | **Stack:** Python, tweepy, TextBlob
 
-This script can tell people's sentiments regarding any events happening in the world by analyzing tweets related to that event. It will search for tweets about any topic and analyze each tweet to see how positive or negative its emotion is. 
+[What It Does](#what-it-does) · [Project Structure](#project-structure) · [How To Run](#how-to-run) · [Notes And Limits](#notes-and-limits)
 
+## What It Does
 
+This script searches tweets about a topic you choose and scores how positive or negative each tweet reads. It then reports the share of tweets in each sentiment band and draws a pie chart of the results.
 
-## Getting Started
- 
-First, log in from your Twitter account and go to [Twitter Apps](https://apps.twitter.com/). Create a new app ([How to create twitter app](http://www.letscodepro.com/twitter-sentiment-analysis/)) and goto __Keys and access tokens__ and copy Consumer Key, Consumer Secret, Access Token and Access Token Secret. We will need them later. 
+* **Search**: You enter a keyword or hashtag and a tweet count, and the script fetches matching English tweets through the Twitter API
+* **Cleaning**: URLs, mentions, hashtags, and special characters are stripped from each tweet before scoring
+* **Scoring**: TextBlob polarity places each tweet in one of seven bands from strongly negative to strongly positive
+* **Reporting**: Percentages per band, average polarity, and a pie chart summarize the run
 
-### Installation
+## Project Structure
 
-Download or Clone the repo, Navigate to the directory containing the files, and run
+* **`main.py`**: The sentiment analysis script and entry point
+* **`setup.py`**: Package metadata and dependency list
+* **`README.md`**: This file
+
+## How To Run
+
+Create an app in your Twitter developer account to obtain API credentials, then install the dependencies.
+
+```bash
+pip install tweepy textblob matplotlib
 ```
-python setup.py install
+
+Add your own credentials to the authentication section of `main.py` on your machine, then run the script and answer the prompts.
+
+```bash
+python main.py
 ```
-or if you have different versions of Python installed then
-```
-python3 setup.py install 
-```
-to install the dependencies.
 
+## Notes And Limits
 
-### Usage
+* **Credentials stay local**: Never commit real API keys or tokens to the repository, and rotate any credential that has been shared in code
+* **API changes**: The script uses an older tweepy search interface, so current Twitter API access rules may require code updates before it runs
+* **Simple scoring**: TextBlob polarity is a lexicon based estimate and can misread sarcasm, slang, and context
 
-Once you have created an app on Twitter and installed all the dependencies by running __setup.py__, open main.py and paste your Consumer Key, Consumer Secret, Access Token, and Access Token Secret. After that save and run the script. You will be prompted to enter the keyword/hashtag you want to analyze and the number of tweets you want to analyze. Once the analysis is completed, a pie chart will be generated disclosing the analysis results.
+Built by Aravind Kumar. More systems at github.com/stack-overflow-survivor
 
-## Built With
-
-* Python 3.6
-* tweeps
-* text blob
-* matplotlib
-* seaborn
-* pandas
-* numpy
-## Contributing
-
-1. Fork it
-2. Create your feature branch: git checkout -b my-new-feature
-3. Commit your changes: git commit -am 'Add some feature'
-4. Push to the branch: git push origin my-new-feature
-5. Submit a pull request
-
-## Authors
-
-Aravind Kumar Nalukurthi
-
-## License
-
-This project is licensed under 
+Part of a public AI engineering portfolio covering serving, agents, retrieval, and evaluation.
